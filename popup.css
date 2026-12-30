@@ -1,0 +1,308 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 360px;
+  background: #101216;
+  color: #f1f3f4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.card {
+  padding: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex: none;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  color: #aeb3b8;
+  font-size: 12px;
+}
+
+.banner {
+  margin-bottom: 12px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(234, 67, 53, 0.4);
+  background: rgba(234, 67, 53, 0.16);
+  color: #ffb4ab;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.banner[data-kind="ok"] {
+  border-color: rgba(52, 168, 83, 0.45);
+  background: rgba(52, 168, 83, 0.16);
+  color: #b7f5c4;
+}
+
+.banner[data-kind="warn"] {
+  border-color: rgba(251, 188, 4, 0.4);
+  background: rgba(251, 188, 4, 0.12);
+  color: #ffe08a;
+}
+
+.intro {
+  margin: 0 0 12px;
+  color: #d5d8dc;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c8ccd1;
+}
+
+input {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #343a42;
+  background: #181b20;
+  color: #f1f3f4;
+  font: inherit;
+  outline: none;
+}
+
+input:focus {
+  border-color: #8ab4f8;
+  box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.22);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid #3c444d;
+  border-radius: 9px;
+  background: #22272e;
+  color: #f1f3f4;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: #2b323b;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+.btn.primary {
+  border-color: #3ea6ff;
+  background: #3ea6ff;
+  color: #06121f;
+}
+
+.btn.primary:hover {
+  background: #65b8ff;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+#login-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px 12px;
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: #9aa0a6;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.hint strong {
+  color: #d5d8dc;
+  font-weight: 600;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border: 1px solid #2d343c;
+  border-radius: 10px;
+  background: #171a1f;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34a853;
+  flex: none;
+}
+
+.account-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-text strong {
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+
+.account-text span {
+  color: #9aa0a6;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  min-height: 18px;
+  margin: 9px 1px 8px;
+  color: #aeb3b8;
+  font-size: 12px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.row .btn {
+  flex: 1 1 auto;
+}
+
+#liked-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #2d343c;
+}
+
+#liked-section h2 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+#liked-btn {
+  width: 100%;
+}
+
+#liked-push {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #2d343c;
+}
+
+#liked-push[hidden] {
+  display: none;
+}
+
+.push-modes {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #d5d8dc;
+}
+
+.push-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.push-mode input {
+  width: auto;
+  margin: 0;
+  accent-color: #3ea6ff;
+}
+
+#push-btn {
+  width: 100%;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e8eaed;
+  cursor: pointer;
+}
+
+.switch-row input {
+  width: auto;
+  margin: 0;
+  accent-color: #3ea6ff;
+}
+
+@media (min-width: 600px) {
+  body {
+    width: 460px;
+    margin: 24px auto;
+  }
+
+  .card {
+    background: #15181d;
+    border: 1px solid #2b323a;
+    border-radius: 16px;
+    padding: 20px;
+  }
+}

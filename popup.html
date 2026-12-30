@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downtify for YouTube Music</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="card">
+    <header class="brand">
+      <img src="icons/icon48.png" width="40" height="40" alt="">
+      <div>
+        <h1>Downtify</h1>
+        <p>YouTube Music helper</p>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+    <section id="signed-out">
+      <p class="intro">Sign in to your Downtify server to mark songs already in your library and download the missing ones.</p>
+      <form id="login-form" novalidate>
+        <label for="server">Server URL</label>
+        <input id="server" name="server" type="url" inputmode="url" placeholder="https://downtify.example.com" autocomplete="url" spellcheck="false" required>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="login-btn" class="btn primary" type="submit">Sign in</button>
+      </form>
+      <p class="hint">This creates a Downtify app login. Your password is sent once and is not saved. You can remove the browser device later in Downtify &rarr; Settings &rarr; Apps.</p>
+    </section>
+
+    <section id="signed-in" hidden>
+      <div class="account">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="account-text">
+          <strong id="account-name">Signed in</strong>
+          <span id="account-server"></span>
+        </div>
+      </div>
+      <p id="status-text" class="status" aria-live="polite"></p>
+      <div class="row">
+        <button id="recheck-btn" class="btn primary" type="button">Recheck YouTube Music tab</button>
+        <button id="signout-btn" class="btn" type="button">Sign out</button>
+      </div>
+      <p class="hint">Open <strong>music.youtube.com</strong> in this browser. The extension adds a check mark to songs already in your library and a download button to missing songs.</p>
+    </section>
+
+    <section id="liked-section">
+      <h2>Liked Music</h2>
+      <p id="liked-status" class="status" aria-live="polite">Loading…</p>
+      <button id="liked-btn" class="btn primary" type="button">Catalog likes</button>
+      <p class="hint">Sets the Liked Music sort to Oldest first, reloads the page, then saves the song list in this extension. The original sort is put back when it is done.</p>
+      <div id="liked-push" hidden>
+        <div class="push-modes" role="radiogroup" aria-label="Push mode">
+          <label class="push-mode"><input type="radio" name="push-mode" value="append" checked> Append</label>
+          <label class="push-mode"><input type="radio" name="push-mode" value="overwrite"> Overwrite</label>
+        </div>
+        <button id="push-btn" class="btn" type="button">Push likes to Downtify</button>
+        <p id="push-status" class="status" aria-live="polite"></p>
+        <p class="hint">Append keeps current Downtify likes. Overwrite unlikes all Downtify likes first, then likes the catalog in catalog order.</p>
+      </div>
+      <label class="switch-row">
+        <input id="sync-likes" type="checkbox">
+        <span>Sync likes on the Liked Music page</span>
+      </label>
+      <p id="sync-status" class="status" aria-live="polite"></p>
+      <p class="hint">Uses only the songs already loaded on the Liked Music page. Reverses their order, likes the ones in Downtify and downloads the missing ones first. Songs are liked after all are ready.</p>
+    </section>
+  </main>
+  <script src="downtify-api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

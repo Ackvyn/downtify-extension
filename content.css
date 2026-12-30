@@ -1,0 +1,349 @@
+.dtym-thumb-host {
+  position: relative !important;
+  z-index: 1;
+}
+
+.dtym-thumb-host--open {
+  overflow: visible !important;
+}
+
+.dtym-row-host {
+  position: relative !important;
+  z-index: 1;
+}
+
+.dtym-thumb-btn {
+  all: unset;
+  --dtym-ring: 2px;
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: default;
+  z-index: 10;
+  color: #fff;
+  background: #5f6368;
+  box-shadow: 0 0 0 2px #0f0f0f, 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+  pointer-events: auto;
+  line-height: 0;
+}
+
+.dtym-thumb-btn[data-actionable="true"] {
+  cursor: pointer;
+}
+
+.dtym-thumb-btn[data-actionable="true"]:hover {
+  transform: scale(1.12);
+}
+
+.dtym-thumb-btn svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.dtym-state-owned {
+  background: #1e9e54;
+  color: #fff;
+}
+
+.dtym-state-missing {
+  background: #3ea6ff;
+  color: #06121f;
+}
+
+.dtym-state-checking,
+.dtym-state-working {
+  background: #5f6368;
+  color: #fff;
+}
+
+.dtym-state-queued {
+  background: #fbbc04;
+  color: #241a00;
+}
+
+.dtym-state-downloading {
+  background: #3ea6ff;
+  color: #06121f;
+}
+
+.dtym-state-error,
+.dtym-state-checkerror {
+  background: #ea4335;
+  color: #fff;
+}
+
+.dtym-state-signedout {
+  background: #6b7280;
+  color: #fff;
+}
+
+.dtym-spin {
+  animation: dtym-spin 1s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes dtym-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dtym-thumb-btn--card {
+  right: 6px;
+  bottom: 6px;
+}
+
+.dtym-thumb-btn--compact {
+  --dtym-ring: 1.5px;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 0 1.5px #0f0f0f, 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.dtym-thumb-btn--compact svg {
+  width: 10px;
+  height: 10px;
+}
+
+.dtym-thumb-btn--fallback {
+  position: absolute !important;
+  left: 4px;
+  bottom: 4px;
+  right: auto;
+  top: auto;
+}
+
+.dtym-thumb-btn.dtym-rechecking {
+  animation: dtym-recheck-pulse 1.15s ease-in-out infinite;
+}
+
+@keyframes dtym-recheck-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 var(--dtym-ring, 2px) #0f0f0f,
+      0 0 0 calc(var(--dtym-ring, 2px) + 1.5px) rgba(138, 180, 248, 0.3),
+      0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 var(--dtym-ring, 2px) #0f0f0f,
+      0 0 0 calc(var(--dtym-ring, 2px) + 4px) rgba(138, 180, 248, 0.95),
+      0 0 12px rgba(138, 180, 248, 0.65);
+  }
+}
+
+ytmusic-menu-service-item-download-renderer.dtym-menu-item .primary-entry-badge-icon {
+  display: none !important;
+}
+
+ytmusic-menu-service-item-download-renderer.dtym-menu-item .primary-entry-icon {
+  color: #3ea6ff;
+}
+
+ytmusic-menu-service-item-download-renderer.dtym-menu-owned .primary-entry-icon {
+  color: #1ad35d;
+}
+
+ytmusic-menu-service-item-download-renderer.dtym-menu-queued .primary-entry-icon {
+  color: #fbbc04;
+}
+
+ytmusic-menu-service-item-download-renderer.dtym-menu-error .primary-entry-icon,
+ytmusic-menu-service-item-download-renderer.dtym-menu-checkerror .primary-entry-icon {
+  color: #ea4335;
+}
+
+ytmusic-menu-service-item-download-renderer.dtym-menu-signedout .primary-entry-icon {
+  color: #bdc1c6;
+}
+
+ytmusic-menu-service-item-download-renderer.dtym-menu-disabled tp-yt-paper-item {
+  cursor: default;
+}
+
+/* Quick download button shown on row hover, left of the Like button. It stays
+   out of the menu flow, so the Like, Dislike, and three-dot buttons do not move. */
+ytmusic-responsive-list-item-renderer,
+ytmusic-music-responsive-list-item-renderer {
+  --dtym-hover-btn-size: 36px;
+  --dtym-hover-btn-gap: 8px;
+  --dtym-hover-menu-inset: 16px;
+}
+
+ytmusic-menu-renderer.dtym-hover-menu {
+  position: relative !important;
+}
+
+ytmusic-responsive-list-item-renderer:hover ytmusic-menu-renderer.dtym-hover-menu,
+ytmusic-responsive-list-item-renderer[focus-within] ytmusic-menu-renderer.dtym-hover-menu,
+ytmusic-music-responsive-list-item-renderer:hover ytmusic-menu-renderer.dtym-hover-menu,
+ytmusic-music-responsive-list-item-renderer[focus-within] ytmusic-menu-renderer.dtym-hover-menu {
+  overflow: visible !important;
+}
+
+ytmusic-responsive-list-item-renderer.dtym-hover-ready:not([is-multi-select-mode]):hover .flex-columns,
+ytmusic-responsive-list-item-renderer.dtym-hover-ready:not([is-multi-select-mode])[focus-within] .flex-columns,
+ytmusic-music-responsive-list-item-renderer.dtym-hover-ready:not([is-multi-select-mode]):hover .flex-columns,
+ytmusic-music-responsive-list-item-renderer.dtym-hover-ready:not([is-multi-select-mode])[focus-within] .flex-columns {
+  padding-right: calc(var(--dtym-hover-btn-size, 36px) - var(--dtym-hover-menu-inset, 16px) + var(--dtym-hover-btn-gap, 8px) * 2);
+}
+
+.dtym-hover-btn {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  left: calc(0px - var(--dtym-hover-btn-size, 36px) - var(--dtym-hover-btn-gap, 8px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--dtym-hover-btn-size, 36px);
+  height: var(--dtym-hover-btn-size, 36px);
+  margin: 0;
+  border-radius: 50%;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--tffc2fd3a644f6275, var(--ytmusic-text-primary, #f1f1f1));
+  background: transparent;
+  opacity: var(--ytmusic-menu-renderer-top-level-button-opacity, 1);
+  cursor: pointer;
+  line-height: 0;
+  z-index: 1;
+  transition: background-color 0.12s ease;
+}
+
+.dtym-hover-btn[hidden] {
+  display: none !important;
+}
+
+.dtym-hover-btn:hover {
+  background: var(--tf3fc855af2285f5f, rgba(255, 255, 255, 0.1));
+}
+
+.dtym-hover-btn:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: -2px;
+}
+
+.dtym-hover-btn svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+ytmusic-responsive-list-item-renderer[is-multi-select-mode] .dtym-hover-btn,
+ytmusic-music-responsive-list-item-renderer[is-multi-select-mode] .dtym-hover-btn {
+  display: none !important;
+}
+
+/* Button that adds the selected songs to the Downtify queue. */
+ytmusic-dialog.dtym-select-dialog,
+tp-yt-paper-dialog.dtym-select-dialog {
+  width: auto !important;
+  max-width: calc(100vw - 16px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+ytmusic-dialog.dtym-select-dialog tp-yt-paper-dialog-scrollable,
+tp-yt-paper-dialog.dtym-select-dialog tp-yt-paper-dialog-scrollable {
+  width: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+ytmusic-multi-select-menu-bar.dtym-select-bar {
+  width: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.dtym-select-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 36px;
+  margin: 0 8px 0 0;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: #3ea6ff;
+  color: #06121f;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.dtym-select-btn:hover {
+  background: #65b8ff;
+}
+
+.dtym-select-btn:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: -2px;
+}
+
+.dtym-select-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.dtym-select-btn:disabled:hover {
+  background: #3ea6ff;
+}
+
+.dtym-select-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.dtym-select-btn-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.dtym-select-btn-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dtym-spin {
+    animation-duration: 2.5s;
+  }
+
+  .dtym-thumb-btn,
+  .dtym-hover-btn,
+  .dtym-select-btn {
+    transition: none;
+  }
+
+  .dtym-thumb-btn.dtym-rechecking {
+    animation-duration: 2.8s;
+  }
+}
