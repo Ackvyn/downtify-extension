@@ -4,6 +4,7 @@ A Chrome extension (Manifest V3) that connects YouTube Music to your [Downtify](
 
 ## Features
 
+- **Download links on any site** — add the class `downtify-song-download` to any element that contains a URL. The extension adds a small **Download** button inside that element. Clicking it sends the first URL in the element to Downtify.
 - **Library badges on YouTube Music** — visible songs show a check mark when they are already in Downtify and a download button when they are missing.
 - **Download from the page** — download one song, download all missing songs on the page, or select rows and download them together. Queue progress is shown in the on-page panel.
 - **Artist monitoring** — watch an artist page for new releases and automatically download new songs.
@@ -57,6 +58,7 @@ The password is sent once to create a Downtify app login and is not saved. You c
 | `background.js` | Service worker: login, library lookup, downloads, catalog, push and sync jobs |
 | `downtify-api.js` | Downtify REST client |
 | `content.js` | YouTube Music page script: badges, panel, sort control, catalog and sync checks |
+| `any-site.js` | Any-site script: finds `.downtify-song-download` elements and adds a download button |
 | `page-bridge.js` | Reads page data and annotates rows on the page |
 | `ytm-parser.js` | Parses YouTube Music rows and titles |
 | `popup.html`, `popup.css`, `popup.js` | Popup UI for sign-in and Liked Music controls |
@@ -67,7 +69,8 @@ The password is sent once to create a Downtify app login and is not saved. You c
 - `storage` — saves your sign-in, settings, cache, catalog, and job state locally in the browser.
 - `scripting` — injects the page script into YouTube Music tabs.
 - `declarativeNetRequestWithHostAccess` — adjusts request headers needed for Downtify session calls.
-- Host access to `https://music.youtube.com/*`, plus optional access to your Downtify server.
+- Host access to all `http://` and `https://` sites for the any-site download button, and to `https://music.youtube.com/*`. Optional access to your Downtify server.
+- The any-site script only reads elements with the `downtify-song-download` class and adds a button to them.
 
 ## Notes
 

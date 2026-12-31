@@ -654,6 +654,35 @@ async function handleDownloadSong(message) {
   }
 }
 
+async function handleDownloadUrl(message) {
+  const url = String(message.url || '').trim();
+  if (!/^https?:\/\/[^\s]+$/i.test(url)) {
+    return { ok: false, error: 'No valid URL found in this element.' };
+  }
+  const settings = await getSettings();
+  if (!settings.token) {
+    return { ok: false, code: 'not_signed_in', error: 'Sign in to Downtify first.' };
+  }
+  try {
+    const resolvedRow = await api.resolveSongUrl(settings.serverUrl, settings.token, url);
+    const resolved = api.normalizeResolvedSong(resolvedRow, { title: url });
+    if (!resolved) return { ok: false, error: 'Downtify returned no download data for this link.' };
+    const batch = await api.queueBatch(settings.serverUrl, settings.token, [resolved]);
+    const jobIds = batch && Array.isArray(batch.job_ids) ? batch.job_ids : [];
+    if (jobIds.length) return { ok: true, state: 'queued', jobId: String(jobIds[0] || '') };
+    const already = batch && Array.isArray(batch.already_in_library) ? batch.already_in_library : [];
+    if (already.length || (batch && batch.count === 0)) {
+      const file = already[0] && already[0].filename ? String(already[0].filename) : '';
+      return { ok: true, state: 'owned', file: file };
+    }
+    return { ok: false, error: 'Downtify did not queue the download.' };
+  } catch (error) {
+    const authFail = await authFailureResponse(error);
+    if (authFail) return authFail;
+    return { ok: false, error: error && error.message ? error.message : 'Could not start the download.' };
+  }
+}
+
 async function handleDownloadSongs(message) {
   const songs = normalizeIncomingSongs(message.songs);
   if (!songs.length) return { ok: true, results: [] };
@@ -1555,6 +1584,7 @@ const HANDLERS = {
   getCache: handleGetCache,
   matchSongs: handleMatchSongs,
   downloadSong: handleDownloadSong,
+  downloadUrl: handleDownloadUrl,
   downloadSongs: handleDownloadSongs,
   checkQueue: handleCheckQueue,
   getQueueSnapshot: handleGetQueueSnapshot,
