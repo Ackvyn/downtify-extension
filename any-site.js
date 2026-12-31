@@ -6,11 +6,25 @@
   const BUTTON_CLASS = 'downtify-song-download-btn';
   const URL_PATTERN = /https?:\/\/[^\s<>"'`]+/i;
   const TRAILING_PUNCTUATION = /[.,;:!?)\]}]+$/;
+  const SUPPORTED_HOSTS = ['youtube.com', 'youtu.be', 'spotify.com', 'soundcloud.com'];
 
   let scanTimer = null;
 
   function cleanUrl(raw) {
     return String(raw || '').trim().replace(TRAILING_PUNCTUATION, '');
+  }
+
+  function isSupportedUrl(raw) {
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+      const host = parsed.hostname.toLowerCase();
+      return SUPPORTED_HOSTS.some(function (domain) {
+        return host === domain || host.endsWith('.' + domain);
+      });
+    } catch (error) {
+      return false;
+    }
   }
 
   function findFirstUrl(element) {
@@ -86,6 +100,11 @@
         button.dataset.state = 'error';
         return;
       }
+      if (!isSupportedUrl(url)) {
+        setButtonState(button, 'Unsupported', 'Only YouTube, Spotify and SoundCloud links are supported.', false);
+        button.dataset.state = 'error';
+        return;
+      }
       sendUrl(url, button);
     });
     element.appendChild(button);
@@ -100,9 +119,10 @@
       button = createButton(element);
     }
     if (!element.dataset.downtifyUrl) element.dataset.downtifyUrl = '';
-    if (!url) {
-      if (button.dataset.state === 'idle' || !button.dataset.state) {
+    if (!url || !isSupportedUrl(url)) {
+      if (button.dataset.state === 'idle' || !button.dataset.state || button.dataset.state === 'error') {
         button.hidden = true;
+        resetButton(button);
       }
       element.dataset.downtifyUrl = '';
       return;

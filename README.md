@@ -4,7 +4,7 @@ A Chrome extension (Manifest V3) that connects YouTube Music to your [Downtify](
 
 ## Features
 
-- **Download links on any site** — add the class `downtify-song-download` to any element that contains a URL. The extension adds a small **Download** button inside that element. Clicking it sends the first URL in the element to Downtify.
+- **Download links on any site** — add the class `downtify-song-download` to any element that contains a URL. The extension adds a small **Download** button inside that element. Clicking it sends the first URL in the element to Downtify. Only YouTube, Spotify, and SoundCloud URLs are accepted; the button stays hidden for other links.
 - **Library badges on YouTube Music** — visible songs show a check mark when they are already in Downtify and a download button when they are missing.
 - **Download from the page** — download one song, download all missing songs on the page, or select rows and download them together. Queue progress is shown in the on-page panel.
 - **Artist monitoring** — watch an artist page for new releases and automatically download new songs.

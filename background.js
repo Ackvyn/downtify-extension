@@ -654,10 +654,25 @@ async function handleDownloadSong(message) {
   }
 }
 
+function isSupportedDownloadUrl(raw) {
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch (error) {
+    return false;
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+  const host = parsed.hostname.toLowerCase();
+  const domains = ['youtube.com', 'youtu.be', 'spotify.com', 'soundcloud.com'];
+  return domains.some(function (domain) {
+    return host === domain || host.endsWith('.' + domain);
+  });
+}
+
 async function handleDownloadUrl(message) {
   const url = String(message.url || '').trim();
-  if (!/^https?:\/\/[^\s]+$/i.test(url)) {
-    return { ok: false, error: 'No valid URL found in this element.' };
+  if (!/^https?:\/\/[^\s]+$/i.test(url) || !isSupportedDownloadUrl(url)) {
+    return { ok: false, error: 'Only YouTube, Spotify and SoundCloud links are supported.' };
   }
   const settings = await getSettings();
   if (!settings.token) {
