@@ -34,16 +34,38 @@
   }
 
   function setButtonState(button, label, title, disabled) {
-    button.textContent = label;
-    button.title = title || '';
+    button.setAttribute('aria-label', label);
+    button.title = title || label;
     button.disabled = !!disabled;
-    button.style.opacity = disabled ? '0.65' : '1';
+    button.style.opacity = disabled ? '0.55' : '1';
     button.style.cursor = disabled ? 'default' : 'pointer';
   }
 
   function resetButton(button) {
-    setButtonState(button, 'Download', 'Send this link to Downtify', false);
+    setButtonState(button, 'Download with Downtify', 'Download with Downtify', false);
     button.dataset.state = 'idle';
+  }
+
+  function makeDownloadIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '20');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.style.display = 'block';
+    svg.style.pointerEvents = 'none';
+    const paths = [
+      'M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3z',
+      'M5 20h14v-2H5v2z'
+    ];
+    for (const d of paths) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'currentColor');
+      svg.appendChild(path);
+    }
+    return svg;
   }
 
   function sendUrl(url, button) {
@@ -79,18 +101,22 @@
     button.type = 'button';
     button.className = BUTTON_CLASS;
     button.setAttribute('aria-label', 'Download with Downtify');
+    button.style.display = 'inline-flex';
+    button.style.alignItems = 'center';
+    button.style.justifyContent = 'center';
+    button.style.width = '28px';
+    button.style.height = '28px';
     button.style.marginLeft = '6px';
-    button.style.padding = '2px 8px';
-    button.style.border = '1px solid currentColor';
-    button.style.borderRadius = '999px';
+    button.style.padding = '0';
+    button.style.border = 'none';
+    button.style.borderRadius = '50%';
     button.style.background = 'transparent';
     button.style.color = 'inherit';
-    button.style.font = 'inherit';
-    button.style.fontSize = '0.85em';
-    button.style.lineHeight = '1.4';
+    button.style.lineHeight = '0';
     button.style.verticalAlign = 'middle';
-    button.style.whiteSpace = 'nowrap';
+    button.style.flexShrink = '0';
     button.style.cursor = 'pointer';
+    button.appendChild(makeDownloadIcon());
     button.addEventListener('click', function (event) {
       event.preventDefault();
       event.stopPropagation();
