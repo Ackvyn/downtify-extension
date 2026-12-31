@@ -669,6 +669,49 @@ function isSupportedDownloadUrl(raw) {
   });
 }
 
+async function handleCheckDownloadUrl(message) {
+  const url = String(message.url || '').trim();
+  if (!/^https?:\/\/[^\s]+$/i.test(url) || !isSupportedDownloadUrl(url)) {
+    return { ok: false, error: 'Only YouTube, Spotify and SoundCloud links are supported.' };
+  }
+  const settings = await getSettings();
+  if (!settings.token) {
+    return { ok: false, code: 'not_signed_in', error: 'Sign in to Downtify first.' };
+  }
+  try {
+    const resolvedRow = await api.resolveSongUrl(settings.serverUrl, settings.token, url);
+    const resolved = api.normalizeResolvedSong(resolvedRow, { title: url });
+    if (!resolved) return { ok: false, error: 'Downtify returned no song data for this link.' };
+    const title = String(resolved.name || resolved.title || '').trim();
+    let artist = '';
+    if (Array.isArray(resolved.artists) && resolved.artists.length) {
+      artist = resolved.artists.filter(Boolean).join(', ');
+    } else if (resolved.artist) {
+      artist = String(resolved.artist);
+    }
+    const lookupTitle = title || api.cleanTitleForLookup(url);
+    const lookupSong = {
+      id: 'url-check',
+      name: lookupTitle,
+      title: lookupTitle,
+      artist: artist,
+      url: resolved.url || url
+    };
+    if (resolved.song_id) lookupSong.youtube_id = String(resolved.song_id);
+    const lookup = await api.lookupLibrary(settings.serverUrl, settings.token, [lookupSong]);
+    const matches = lookup && Array.isArray(lookup.matches) ? lookup.matches : [];
+    if (matches.length) {
+      const row = matches[0] && matches[0].row && typeof matches[0].row === 'object' ? matches[0].row : {};
+      return { ok: true, state: 'owned', file: typeof row.file === 'string' ? row.file : '' };
+    }
+    return { ok: true, state: 'missing' };
+  } catch (error) {
+    const authFail = await authFailureResponse(error);
+    if (authFail) return authFail;
+    return { ok: false, error: error && error.message ? error.message : 'Could not check your Downtify library.' };
+  }
+}
+
 async function handleDownloadUrl(message) {
   const url = String(message.url || '').trim();
   if (!/^https?:\/\/[^\s]+$/i.test(url) || !isSupportedDownloadUrl(url)) {
@@ -1599,6 +1642,7 @@ const HANDLERS = {
   getCache: handleGetCache,
   matchSongs: handleMatchSongs,
   downloadSong: handleDownloadSong,
+  checkDownloadUrl: handleCheckDownloadUrl,
   downloadUrl: handleDownloadUrl,
   downloadSongs: handleDownloadSongs,
   checkQueue: handleCheckQueue,

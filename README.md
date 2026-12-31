@@ -4,7 +4,7 @@ A Chrome extension (Manifest V3) that connects YouTube Music to your [Downtify](
 
 ## Features
 
-- **Download links on any site** — add the class `downtify-song-download` to any element that contains a URL. The extension adds a small download icon button inside that element. Clicking it sends the first URL in the element to Downtify. Only YouTube, Spotify, and SoundCloud URLs are accepted; the button stays hidden for other links.
+- **Download links on any site** — add the class `downtify-song-download` to any element that contains a URL. The extension finds the closest non-icon image in or near that element and puts a Downtify badge on it. The badge checks the link first: green check if it is in your library, blue download if it is missing, or a status while it is queued or downloading. Clicking a missing badge sends the link to Downtify. The extension watches the element for changes and checks again when the URL changes. Only YouTube, Spotify, and SoundCloud URLs are accepted.
 - **Library badges on YouTube Music** — visible songs show a check mark when they are already in Downtify and a download button when they are missing.
 - **Download from the page** — download one song, download all missing songs on the page, or select rows and download them together. Queue progress is shown in the on-page panel.
 - **Artist monitoring** — watch an artist page for new releases and automatically download new songs.
@@ -58,7 +58,7 @@ The password is sent once to create a Downtify app login and is not saved. You c
 | `background.js` | Service worker: login, library lookup, downloads, catalog, push and sync jobs |
 | `downtify-api.js` | Downtify REST client |
 | `content.js` | YouTube Music page script: badges, panel, sort control, catalog and sync checks |
-| `any-site.js` | Any-site script: finds `.downtify-song-download` elements and adds a download button |
+| `any-site.js` | Any-site script: finds `.downtify-song-download` elements and adds a status badge to the nearest image |
 | `page-bridge.js` | Reads page data and annotates rows on the page |
 | `ytm-parser.js` | Parses YouTube Music rows and titles |
 | `popup.html`, `popup.css`, `popup.js` | Popup UI for sign-in and Liked Music controls |
